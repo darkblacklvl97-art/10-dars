@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>10-dars — Uyga vazifa (40 ta masala)</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.5;
+            padding: 24px 16px 48px;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        header {
+            margin-bottom: 24px;
+        }
+        h1 {
+            font-size: 1.65rem;
+            font-weight: 700;
+            color: #f8fafc;
+            margin-bottom: 6px;
+        }
+        .subtitle {
+            color: #94a3b8;
+            font-size: 0.95rem;
+        }
+        .console-panel {
+            background: #020617;
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            margin-bottom: 28px;
+            overflow: hidden;
+        }
+        .console-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 14px;
+            background: #1e293b;
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+        .console-header button {
+            background: #334155;
+            color: #f1f5f9;
+            border: none;
+            border-radius: 6px;
+            padding: 4px 10px;
+            font-size: 0.8rem;
+            cursor: pointer;
+        }
+        .console-header button:hover {
+            background: #475569;
+        }
+        #console-output {
+            font-family: "JetBrains Mono", "Fira Code", Consolas, monospace;
+            font-size: 0.88rem;
+            padding: 12px 14px;
+            min-height: 76px;
+            max-height: 220px;
+            overflow-y: auto;
+            white-space: pre-wrap;
+            color: #38bdf8;
+        }
+        .log-meta {
+            color: #94a3b8;
+        }
+        .log-error {
+            color: #f87171;
+        }
+        section {
+            margin-bottom: 28px;
+        }
+        h2 {
+            font-size: 1.15rem;
+            font-weight: 600;
+            color: #f1f5f9;
+            margin-bottom: 12px;
+            padding-left: 10px;
+            border-left: 3px solid #38bdf8;
+        }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 10px;
+        }
+        .task-btn {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 4px;
+            text-align: left;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 10px;
+            padding: 12px 14px;
+            color: #f8fafc;
+            cursor: pointer;
+            transition: background 0.15s, border-color 0.15s, transform 0.1s;
+        }
+        .task-btn:hover {
+            background: #273549;
+            border-color: #38bdf8;
+        }
+        .task-btn:active {
+            transform: scale(0.99);
+        }
+        .task-btn.active {
+            border-color: #38bdf8;
+            background: #172554;
+        }
+        .task-title {
+            font-size: 0.92rem;
+            font-weight: 600;
+            color: #f8fafc;
+        }
+        .task-desc {
+            font-size: 0.82rem;
+            color: #cbd5e1;
+        }
+        .task-file {
+            font-family: monospace;
+            font-size: 0.74rem;
+            color: #64748b;
+            margin-top: 2px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>10-dars — Uyga vazifa (40 ta masala)</h1>
+            <p class="subtitle">Istalgan masalani bosing — o'sha fayl ishga tushadi. Natija quyidagi oynada ham, brauzer Console (F12) da ham chiqadi.</p>
+        </header>
+
+        <div class="console-panel">
+            <div class="console-header">
+                <span id="console-status">Konsol natijasi (F12 da ham chiqadi)</span>
+                <button type="button" id="clear-btn">Tozalash</button>
+            </div>
+            <div id="console-output"><span class="log-meta">Hali hech qaysi masala ishga tushirilmadi.</span></div>
+        </div>
+
+        <div id="sections"></div>
+    </div>
+
+    <script>
+        const sections = [
+            {
+                title: "IF sharti (1–10)",
+                items: [
+                    { file: "if-1-masala.js", title: "1-masala", desc: "Musbat, manfiy yoki nol" },
+                    { file: "if-2-masala.js", title: "2-masala", desc: "Voyaga yetganlikni tekshirish" },
+                    { file: "if-3-masala.js", title: "3-masala", desc: "Juft yoki toq son" },
+                    { file: "if-4-masala.js", title: "4-masala", desc: "Parolni tekshirish (admin123)" },
+                    { file: "if-5-masala.js", title: "5-masala", desc: "Imtihon bali (60+)" },
+                    { file: "if-6-masala.js", title: "6-masala", desc: "Xarid summasi va chegirma" },
+                    { file: "if-7-masala.js", title: "7-masala", desc: "Harorat (30+ issiq)" },
+                    { file: "if-8-masala.js", title: "8-masala", desc: "3 ga bo'linishini tekshirish" },
+                    { file: "if-9-masala.js", title: "9-masala", desc: "Imtihonga yosh chegarasi (16+)" },
+                    { file: "if-10-masala.js", title: "10-masala", desc: "Ikkita sonni taqqoslash" }
+                ]
+            },
+            {
+                title: "ELSE IF (11–20)",
+                items: [
+                    { file: "else-if-11-masala.js", title: "11-masala", desc: "Musbat, manfiy yoki nol" },
+                    { file: "else-if-12-masala.js", title: "12-masala", desc: "O'quvchi bahosi" },
+                    { file: "else-if-13-masala.js", title: "13-masala", desc: "Yosh kategoriyasi" },
+                    { file: "else-if-14-masala.js", title: "14-masala", desc: "Hafta kunini aniqlash" },
+                    { file: "else-if-15-masala.js", title: "15-masala", desc: "Sonlarni taqqoslash" },
+                    { file: "else-if-16-masala.js", title: "16-masala", desc: "Harorat kategoriyasi" },
+                    { file: "else-if-17-masala.js", title: "17-masala", desc: "Bankomat" },
+                    { file: "else-if-18-masala.js", title: "18-masala", desc: "Sonning raqamlar soni" },
+                    { file: "else-if-19-masala.js", title: "19-masala", desc: "Transport tezligi" },
+                    { file: "else-if-20-masala.js", title: "20-masala", desc: "Login va parol" }
+                ]
+            },
+            {
+                title: "WHILE sikli (1–10)",
+                items: [
+                    { file: "while-1-masala.js", title: "1-masala", desc: "1 dan 10 gacha sonlar" },
+                    { file: "while-2-masala.js", title: "2-masala", desc: "10 dan 1 gacha teskari" },
+                    { file: "while-3-masala.js", title: "3-masala", desc: "1 dan 20 gacha juft sonlar" },
+                    { file: "while-4-masala.js", title: "4-masala", desc: "1 dan 20 gacha toq sonlar" },
+                    { file: "while-5-masala.js", title: "5-masala", desc: "1 dan 10 gacha yig'indi" },
+                    { file: "while-6-masala.js", title: "6-masala", desc: "5 karra jadvali" },
+                    { file: "while-7-masala.js", title: "7-masala", desc: "Kiritilgan sondan 1 gacha" },
+                    { file: "while-8-masala.js", title: "8-masala", desc: "To'g'ri parol (12345)" },
+                    { file: "while-9-masala.js", title: "9-masala", desc: "0 kiritilguncha qo'shish" },
+                    { file: "while-10-masala.js", title: "10-masala", desc: "10 ta son yig'indisi" }
+                ]
+            },
+            {
+                title: "SWITCH CASE (1–10)",
+                items: [
+                    { file: "switch-1-masala.js", title: "1-masala", desc: "Hafta kunlari" },
+                    { file: "switch-2-masala.js", title: "2-masala", desc: "Oylar" },
+                    { file: "switch-3-masala.js", title: "3-masala", desc: "Oddiy kalkulyator" },
+                    { file: "switch-4-masala.js", title: "4-masala", desc: "Fasllar" },
+                    { file: "switch-5-masala.js", title: "5-masala", desc: "Transport turi" },
+                    { file: "switch-6-masala.js", title: "6-masala", desc: "Baholar" },
+                    { file: "switch-7-masala.js", title: "7-masala", desc: "Til tanlash" },
+                    { file: "switch-8-masala.js", title: "8-masala", desc: "Telefon menyusi" },
+                    { file: "switch-9-masala.js", title: "9-masala", desc: "Hayvonlar" },
+                    { file: "switch-10-masala.js", title: "10-masala", desc: "Restoran menyusi" }
+                ]
+            }
+        ];
+
+        const sectionsEl = document.getElementById("sections");
+        const consoleOutput = document.getElementById("console-output");
+        const consoleStatus = document.getElementById("console-status");
+        const clearBtn = document.getElementById("clear-btn");
+
+        const originalLog = console.log.bind(console);
+        let activeBtn = null;
+
+        function appendLine(text, className) {
+            const div = document.createElement("div");
+            if (className) div.className = className;
+            div.textContent = text;
+            consoleOutput.appendChild(div);
+            consoleOutput.scrollTop = consoleOutput.scrollHeight;
+        }
+
+        function resetConsole(headerText) {
+            consoleOutput.innerHTML = "";
+            if (headerText) {
+                appendLine(headerText, "log-meta");
+            }
+        }
+
+        console.log = function (...args) {
+            originalLog(...args);
+            const text = args.map((item) => {
+                if (typeof item === "object" && item !== null) {
+                    try {
+                        return JSON.stringify(item);
+                    } catch {
+                        return String(item);
+                    }
+                }
+                return String(item);
+            }).join(" ");
+            appendLine(text);
+        };
+
+        clearBtn.addEventListener("click", () => {
+            resetConsole("Konsol tozalandi.");
+            consoleStatus.textContent = "Konsol natijasi (F12 da ham chiqadi)";
+        });
+
+        async function runTask(file, btn) {
+            if (activeBtn) activeBtn.classList.remove("active");
+            activeBtn = btn;
+            btn.classList.add("active");
+
+            consoleStatus.textContent = "Ishga tushirildi: " + file;
+            resetConsole("▶ " + file);
+            originalLog("▶ " + file);
+
+            try {
+                const response = await fetch("./" + file, { cache: "no-store" });
+                if (!response.ok) {
+                    throw new Error("Fayl topilmadi (" + response.status + ")");
+                }
+                const code = await response.text();
+                const runner = new Function(code);
+                runner();
+            } catch (err) {
+                if (location.protocol === "file:") {
+                    appendLine(
+                        "Xato: sahifa file:// orqali ochilgan. VS Code da Live Server (Open with Live Server) bilan oching.",
+                        "log-error"
+                    );
+                } else {
+                    appendLine("Xato: " + err.message, "log-error");
+                }
+                console.error(err);
+            }
+        }
+
+        sections.forEach((group) => {
+            const section = document.createElement("section");
+            const h2 = document.createElement("h2");
+            h2.textContent = group.title;
+            section.appendChild(h2);
+
+            const grid = document.createElement("div");
+            grid.className = "grid";
+
+            group.items.forEach((item) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "task-btn";
+                btn.innerHTML =
+                    '<span class="task-title">' + item.title + '</span>' +
+                    '<span class="task-desc">' + item.desc + '</span>' +
+                    '<span class="task-file">' + item.file + '</span>';
+                btn.addEventListener("click", () => runTask(item.file, btn));
+                grid.appendChild(btn);
+            });
+
+            section.appendChild(grid);
+            sectionsEl.appendChild(section);
+        });
+    </script>
+</body>
+</html>
